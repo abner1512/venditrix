@@ -65,6 +65,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,8,11,.86);backdrop-fil
 .nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--muted)}
 .nav ul a:hover{color:var(--light)}
 .nav .btn{padding:11px 20px;font-size:14px}
+.menu-btn{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--dark2);color:var(--light);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.menu-btn i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* hero */
 .hero{padding:96px 0 110px;position:relative;overflow:hidden}
@@ -192,7 +197,12 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 @media (max-width:960px){
-  .nav ul{display:none}
+  .menu-btn{display:inline-flex}
+  .nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--dark);border-bottom:1px solid var(--line);padding:8px 24px 18px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .nav ul.open{display:flex}
+  .nav ul li{border-bottom:1px solid var(--line)}
+  .nav ul li:last-child{border-bottom:0}
+  .nav ul a{display:block;padding:16px 0;font-size:17px;color:var(--light)}
   .servicos,.real,.foco,.hero-grid{grid-template-columns:1fr}
   .hero-visual{display:none}
   .real{gap:40px}
@@ -218,7 +228,8 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#topo" aria-label="Venditrix, início"><img src="img/simbolo-sm.webp" alt="" width="40" height="32"><b style="font-weight:400">VENDI<span>TRIX</span></b></a>
-    <ul>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <ul id="menu">
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#o-que-fazemos">O que fazemos</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
@@ -482,6 +493,14 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 
 <script>
 document.getElementById('ano').textContent=new Date().getFullYear();
+(function(){
+  var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');
+  if(!b||!m)return;
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
