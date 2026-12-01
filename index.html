@@ -55,7 +55,7 @@ section{padding:110px 0}
 header{position:sticky;top:0;z-index:50;background:rgba(8,8,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo Black",sans-serif;font-size:22px;text-decoration:none;letter-spacing:.01em}
-.logo img{width:40px;height:32px;mix-blend-mode:lighten}
+.logo img{width:40px;height:32px;object-fit:contain}
 .logo span{background:linear-gradient(90deg,var(--teal),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--muted)}
@@ -72,7 +72,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,8,11,.86);backdrop-fil
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
 .pill.sh i{background:var(--coral)}
 .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
-.hero-visual img{width:100%;height:auto;max-width:440px;margin-left:auto;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 100%)}
+.hero-visual img{width:100%;height:auto;max-width:440px;margin-left:auto;filter:drop-shadow(0 20px 60px rgba(255,45,99,.22))}
 .tagline{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 .grad{background:linear-gradient(90deg,var(--teal),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{margin-top:28px}
@@ -244,7 +244,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
       <a class="btn btn-ghost" href="https://wa.me/5516993666049?text=Ol%C3%A1!%20Quero%20fazer%20minha%20loja%20vender%20mais." target="_blank" rel="noopener">Conversar com a gente</a>
     </div>
     </div>
-    <div class="hero-visual"><img src="img/simbolo.webp" alt="Símbolo da Venditrix" width="700" height="560"></div>
+    <div class="hero-visual"><img src="img/simbolo.webp" alt="Símbolo da Venditrix" width="700" height="561"></div>
     </div>
     <div class="hero-strip">
       <div><b>Assessoria</b><p>Um time dedicado trabalhando dentro da sua conta.</p></div>
